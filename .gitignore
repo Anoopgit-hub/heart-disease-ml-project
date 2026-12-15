@@ -22,6 +22,7 @@ cardio_train.csv
 **/result/step4_derived_features.txt
 *.pkl
 *.joblib
+!models/model.joblib
 *.h5
 *.pt
 .DS_Store
