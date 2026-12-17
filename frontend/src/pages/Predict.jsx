@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import PredictForm from "../components/PredictForm";
 import ResultCard from "../components/ResultCard";
+import { PixelHeart, PixelWarn } from "../components/PixelIcons";
 
 const API_BASE = import.meta.env.VITE_API_URL || "http://localhost:8000";
 
@@ -8,6 +9,7 @@ export default function Predict() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [result, setResult] = useState(null);
+  const [runId, setRunId] = useState(0);
 
   const handlePredict = async (payload) => {
     setLoading(true);
@@ -34,6 +36,7 @@ export default function Predict() {
       }
 
       setResult(data);
+      setRunId((id) => id + 1);
     } catch (err) {
       setResult(null);
       setError(err.message || "Could not reach the prediction API.");
@@ -42,9 +45,14 @@ export default function Predict() {
     }
   };
 
+  const looksOffline = /failed to fetch|networkerror|load failed|reach/i.test(
+    error,
+  );
+
   return (
     <div className="predict-wrap">
       <div className="page-header">
+        <PixelHeart size={52} className="icon-beat page-header-icon" />
         <h1 className="section-title">
           RISK <span className="section-title-highlight">PREDICTOR</span>
         </h1>
@@ -58,11 +66,28 @@ export default function Predict() {
 
       {error && (
         <div className="error-box" role="alert">
-          <strong>Validation / API Error:</strong> {error}
+          <PixelWarn size={26} />
+          <div>
+            <strong>Validation / API Error:</strong> {error}
+            {looksOffline && (
+              <div className="error-hint">
+                Start the backend with{" "}
+                <code>uv run uvicorn api.main:app --reload</code> and try
+                again.
+              </div>
+            )}
+          </div>
         </div>
       )}
 
-      <ResultCard result={result} />
+      <ResultCard key={runId} result={result} />
+
+      {/* Announces the result to screen readers */}
+      <div className="sr-only" role="status" aria-live="polite">
+        {result
+          ? `Estimated probability ${(result.probability * 100).toFixed(1)} percent, ${result.label}.`
+          : ""}
+      </div>
     </div>
   );
 }
