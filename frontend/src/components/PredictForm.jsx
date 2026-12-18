@@ -28,24 +28,51 @@ const SAMPLES = [
     key: "low",
     label: "Low sample",
     values: {
-      age_years: 34, gender: 1, height_cm: 165, weight_kg: 58, ap_hi: 110,
-      ap_lo: 70, cholesterol: 1, gluc: 1, smoke: 0, alco: 0, active: 1,
+      age_years: 34,
+      gender: 1,
+      height_cm: 165,
+      weight_kg: 58,
+      ap_hi: 110,
+      ap_lo: 70,
+      cholesterol: 1,
+      gluc: 1,
+      smoke: 0,
+      alco: 0,
+      active: 1,
     },
   },
   {
     key: "mid",
     label: "Mid sample",
     values: {
-      age_years: 47, gender: 1, height_cm: 160, weight_kg: 72, ap_hi: 125,
-      ap_lo: 82, cholesterol: 2, gluc: 1, smoke: 0, alco: 0, active: 1,
+      age_years: 47,
+      gender: 1,
+      height_cm: 160,
+      weight_kg: 72,
+      ap_hi: 125,
+      ap_lo: 82,
+      cholesterol: 2,
+      gluc: 1,
+      smoke: 0,
+      alco: 0,
+      active: 1,
     },
   },
   {
     key: "high",
     label: "High sample",
     values: {
-      age_years: 61, gender: 2, height_cm: 172, weight_kg: 96, ap_hi: 150,
-      ap_lo: 95, cholesterol: 3, gluc: 2, smoke: 0, alco: 0, active: 0,
+      age_years: 61,
+      gender: 2,
+      height_cm: 172,
+      weight_kg: 96,
+      ap_hi: 150,
+      ap_lo: 95,
+      cholesterol: 3,
+      gluc: 2,
+      smoke: 0,
+      alco: 0,
+      active: 0,
     },
   },
 ];
@@ -226,7 +253,11 @@ export default function PredictForm({ onSubmit, loading }) {
         <section className="form-section" aria-label="Body measurements">
           <SectionTitle icon={PixelPerson}>BODY</SectionTitle>
           <div className="form-grid">
-            {numberField("age_years", "Age (Years)", "Allowed range: 30 to 65 years")}
+            {numberField(
+              "age_years",
+              "Age (Years)",
+              "Allowed range: 30 to 65 years",
+            )}
 
             <div className="form-field">
               <label htmlFor="gender">Biological Sex</label>
@@ -236,16 +267,28 @@ export default function PredictForm({ onSubmit, loading }) {
                 value={form.gender}
                 onChange={(e) => handleSelectChange("gender", e.target.value)}
               >
-                <option value={1}>Female (1)</option>
-                <option value={2}>Male (2)</option>
+                <option value={1}>Female</option>
+                <option value={2}>Male</option>
               </select>
             </div>
 
-            {numberField("height_cm", "Height (cm)", "Allowed range: 140 to 210 cm")}
-            {numberField("weight_kg", "Weight (kg)", "Allowed range: 40 to 150 kg", "0.5")}
+            {numberField(
+              "height_cm",
+              "Height (cm)",
+              "Allowed range: 140 to 210 cm",
+            )}
+            {numberField(
+              "weight_kg",
+              "Weight (kg)",
+              "Allowed range: 40 to 150 kg",
+              "0.5",
+            )}
           </div>
           <div className="live-row">
-            <span className="live-chip" title="Calculated from height and weight">
+            <span
+              className="live-chip"
+              title="Calculated from height and weight"
+            >
               BMI <strong>{bmi ? bmi.toFixed(1) : "–"}</strong>
             </span>
           </div>
